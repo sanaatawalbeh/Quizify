@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Quiz</title>
+    <link rel="stylesheet" href="css/quizes.css">
+
+</head>
+<body>
+    <div class="navbar">
+        <a href="#" class="quizify">Quizify</a>
+    </div>
+
+    <div id="quiz-container">
+        <h1>Python Quiz</h1>
+        <div id="timer">Time remaining: 5:00</div>
+    
+        <form id="quizForm">
+            <div id="question1" class="question-container">
+                <h2>Question 1: What is the correct file extension for Python files?</h2>
+                <label for="q1-a"><input id="q1-a" type="radio" name="question1" value="a"> a) .py</label><br>
+                <label for="q1-b"><input id="q1-b" type="radio" name="question1" value="b"> b) .python</label><br>
+                <label for="q1-c"><input id="q1-c" type="radio" name="question1" value="c"> c) .pyt</label><br>
+                <button type="button" onclick="nextQuestion('question1')">Next</button>
+            </div>
+            
+            <div id="question2" class="question-container" style="display: none;">
+                <h2>Question 2: Which keyword is used to define a function in Python?</h2>
+                <label for="q2-a"><input id="q2-a" type="radio" name="question2" value="a"> a) function</label><br>
+                <label for="q2-b"><input id="q2-b" type="radio" name="question2" value="b"> b) def</label><br>
+                <label for="q2-c"><input id="q2-c" type="radio" name="question2" value="c"> c) func</label><br>
+                <button type="button" onclick="nextQuestion('question2')">Next</button>
+                <button type="button" onclick="previousQuestion('question2')">Previous</button>
+            </div>
+            
+            <div id="question3" class="question-container" style="display: none;">
+                <h2>Question 3: What is the output of: <code>print(2 ** 3)</code>?</h2>
+                <label for="q3-a"><input id="q3-a" type="radio" name="question3" value="a"> a) 6</label><br>
+                <label for="q3-b"><input id="q3-b" type="radio" name="question3" value="b"> b) 8</label><br>
+                <label for="q3-c"><input id="q3-c" type="radio" name="question3" value="c"> c) 9</label><br>
+                <button type="button" onclick="nextQuestion('question3')">Next</button>
+                <button type="button" onclick="previousQuestion('question3')">Previous</button>
+            </div>
+            
+            <div id="question4" class="question-container" style="display: none;">
+                <h2>Question 4: How do you create a list in Python?</h2>
+                <label for="q4-a"><input id="q4-a" type="radio" name="question4" value="a"> a) list = {}</label><br>
+                <label for="q4-b"><input id="q4-b" type="radio" name="question4" value="b"> b) list = []</label><br>
+                <label for="q4-c"><input id="q4-c" type="radio" name="question4" value="c"> c) list = ()</label><br>
+                <button type="button" onclick="nextQuestion('question4')">Next</button>
+                <button type="button" onclick="previousQuestion('question4')">Previous</button>
+            </div>
+            
+            <div id="question5" class="question-container" style="display: none;">
+                <h2>Question 5: Which of the following is used to handle exceptions in Python?</h2>
+                <label for="q5-a"><input id="q5-a" type="radio" name="question5" value="a"> a) catch</label><br>
+                <label for="q5-b"><input id="q5-b" type="radio" name="question5" value="b"> b) try-except</label><br>
+                <label for="q5-c"><input id="q5-c" type="radio" name="question5" value="c"> c) error</label><br>
+                <button type="button" onclick="showResult()">Submit</button>
+                <button type="button" onclick="previousQuestion('question5')">Previous</button>
+            </div>
+            
+        </form>
+    
+        <div id="result" class="result-container" style="display: none;"></div>
+    </div>
+
+<script>
+    let currentQuestion = 1;
+    const totalQuestions = 5;
+    let score = 0;
+    let startTime = Date.now(); // Save the start time
+
+    function nextQuestion(currentId) {
+        document.getElementById(currentId).style.display = 'none';
+        currentQuestion++;
+        if (currentQuestion <= totalQuestions) {
+            document.getElementById('question' + currentQuestion).style.display = 'block';
+        }
+    }
+
+    function previousQuestion(currentId) {
+        document.getElementById(currentId).style.display = 'none';
+        currentQuestion--;
+        if (currentQuestion >= 1) {
+            document.getElementById('question' + currentQuestion).style.display = 'block';
+        }
+    }
+
+    function showResult() {
+        score = 0;
+        const answers = {
+            question1: document.querySelector('input[name="question1"]:checked').value,
+            question2: document.querySelector('input[name="question2"]:checked').value,
+            question3: document.querySelector('input[name="question3"]:checked').value,
+            question4: document.querySelector('input[name="question4"]:checked').value,
+            question5: document.querySelector('input[name="question5"]:checked').value
+        };
+
+        if (answers.question1 === 'a') {
+            score++;
+        }
+        if (answers.question2 === 'b') {
+            score++;
+        }
+        if (answers.question3 === 'b') {
+            score++;
+        }
+        if (answers.question4 === 'b') {
+            score++;
+        }
+        if (answers.question5 === 'b') {
+            score++;
+        }
+
+        document.getElementById('quizForm').style.display = 'none';
+        document.getElementById('result').style.display = 'block';
+        document.getElementById('timer').style.display = 'none'; // Hide the timer
+
+        // Calculate the time spent
+        const endTime = Date.now();
+        const timeSpent = Math.floor((endTime - startTime) / 1000); // time in seconds
+        const minutesSpent = Math.floor(timeSpent / 60);
+        const secondsSpent = timeSpent % 60;
+
+        // Retrieve name from localStorage
+        const firstName = localStorage.getItem('firstName');
+        const lastName = localStorage.getItem('lastName');
+
+        // Display result with user's name and time spent
+        document.getElementById('result').innerHTML = `Name: ${firstName} ${lastName}<br>Score: ${score}/${totalQuestions}<br>Time spent: ${minutesSpent} minutes and ${secondsSpent} seconds`;
+    }
+
+    // Timer logic
+    let timeLeft = 300; // 5 minutes in seconds
+    const timerElement = document.getElementById('timer');
+
+    function updateTimer() {
+        let minutes = Math.floor(timeLeft / 60);
+        let seconds = timeLeft % 60;
+
+        // Pad single digit seconds with a leading zero
+        seconds = seconds < 10 ? '0' + seconds : seconds;
+
+        timerElement.textContent = `Time remaining: ${minutes}:${seconds}`;
+
+        if (timeLeft > 0) {
+            timeLeft--;
+        } else {
+            showResult(); // Automatically submit the quiz when time is up
+        }
+    }
+
+    // Update the timer every second
+    setInterval(updateTimer, 1000);
+</script>
+
+</body>
+</html>

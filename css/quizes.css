@@ -1,0 +1,138 @@
+.navbar {
+    background-color: #000; /* لون خلفية شريط التنقل */
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 1.5em;
+    font-weight: bold;
+    position: fixed; /* تثبيت الشريط أعلى الصفحة */
+    top: 0;
+    left: 0;
+    width: 100%; /* ملء عرض الشاشة */
+    z-index: 1000; /* ضمان أن الشريط يبقى فوق أي محتوى آخر */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5); /* إضافة ظل خفيف للشريط */
+}
+
+.navbar a {
+    color: #FFA500; /* اللون البرتقالي */
+    font-style: italic; /* النص مائل */
+    font-weight: bold; /* خط غامق */
+    font-family: 'Times New Roman', Times, serif;
+}
+
+.navbar a:hover {
+    text-decoration: underline;
+}
+
+.quizify {
+    color: #FFA500; /* اللون البرتقالي */
+    font-style: italic; /* النص مائل */
+    font-weight: bold; /* خط غامق */
+    font-family: 'Times New Roman', Times, serif;
+}
+#quiz-container {
+    position: absolute;
+    top: 12px;
+    left: 0;
+    width: 100vw; /* عرض الشاشة بالكامل */
+    height: 100vh; /* ارتفاع الشاشة بالكامل */
+    margin: 0; /* إزالة الهوامش */
+    padding: 20px;
+    background-color: black; 
+    border-radius: 0; /* إزالة الحواف المنحنية إذا كنت تريد أن تملأ الشاشة بالكامل */
+    color: white;
+    box-sizing: border-box; /* لضمان أن الحشو لا يؤثر على العرض والارتفاع */
+}
+#quiz-container h1 {
+    color:#FFA500;
+}
+    button {
+    padding: 10px 20px;
+    background-color: #FFA500;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    display: block;
+    margin-left: 33%;
+    margin-top: 50px;
+    border-radius: 0.7em;
+    }
+
+    button:hover {
+    background-color: #ff8c00;
+    }
+
+    #timer {
+    font-size: 20px;
+    font-weight: bold;
+    color: #FFA500;
+    text-align: center;
+    margin-bottom: 20px;
+    margin-left: 55px;
+    
+    }
+
+    @media (max-width: 768px) {
+        .navbar {
+            flex-direction: column; /* تغيير الاتجاه إلى عمودي */
+            padding: 10px;
+            font-size: 1.2em;
+        }
+        
+        .navbar a {
+            font-size: 1em; /* تقليل حجم النص */
+        }
+        
+        #quiz-container {
+            width: 95%; /* تقليل العرض ليناسب الشاشات الصغيرة */
+            padding: 15px;
+        }
+        
+        button {
+            margin-left: 0; /* محاذاة الأزرار في المنتصف */
+            width: 90%; /* الأزرار تملأ العرض */
+        }
+        
+        h1, h2 {
+            font-size: 1.5em; /* تكبير الخط قليلاً */
+        }
+        
+        #timer {
+            font-size: 1.2em; /* تقليل حجم النص */
+        }
+        
+        .question-container {
+            padding: 10px; /* تحسين المسافات الداخلية */
+        }
+        }
+
+        @media (max-width: 480px) {
+            .navbar {
+                padding: 8px;
+                font-size: 1em;
+            }
+            
+            .navbar a {
+                font-size: 0.9em;
+            }
+            
+            #quiz-container {
+                width: 100%; /* عرض كامل للشاشة */
+            }
+            
+            button {
+                font-size: 0.9em; /* تقليل حجم النص في الأزرار */
+            }
+            
+            h1, h2 {
+                font-size: 1.2em;
+            }
+         
+            }
+
+
+
+
+
+

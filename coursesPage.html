@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courses Page</title>
+    <link rel="stylesheet" href="coursesPage.css">
+
+</head>
+<body>
+    <div class="navbar">
+        <a href="#" class="quizify">Quizify</a>
+    </div>
+    <div class="container">
+        <h3>Welcome to Courses Page</h3>
+        <hr>
+        <h4>Welcome, <span id="userName"></span>!<br></h4> 
+
+        <h4>Available Courses:</h4>
+        <div class="grid-container">
+            <!-- C++ Card -->
+            <div class="card">
+                <img src="images/c++.png" alt="C++">
+                <div class="card-body">
+                    <h5 class="card-title">C++</h5>
+                    <a target="_blank" href="cplusQuiz.html" class="btn-primary">Start Quiz</a>
+                </div>
+            </div>
+
+            <!-- C# Card -->
+            <div class="card">
+                <img src="images/c2.png" alt="C#">
+                <div class="card-body">
+                    <h5 class="card-title">C#</h5>
+                    <a target="_blank" href="csharpQuiz.html" class="btn-primary">Start Quiz</a>
+                </div>
+            </div>
+
+            <!-- CSS Card -->
+            <div class="card">
+                <img src="images/css.png" alt="CSS">
+                <div class="card-body">
+                    <h5 class="card-title">CSS</h5>
+                    <a target="_blank" href="cssQuiz.html" class="btn-primary">Start Quiz</a>
+                </div>
+            </div>
+
+            <!-- HTML Card -->
+            <div class="card">
+                <img src="images/hrml.png" alt="HTML">
+                <div class="card-body">
+                    <h5 class="card-title">HTML</h5>
+                    <a target="_blank" href="htmlQuiz.html" class="btn-primary">Start Quiz</a>
+                </div>
+            </div>
+
+            <!-- Python Card -->
+            <div class="card">
+                <img src="images/python2.jpg" alt="Python">
+                <div class="card-body">
+                    <h5 class="card-title">Python</h5>
+                    <a target="_blank" href="pythonQuiz.html" class="btn-primary">Start Quiz</a>
+                </div>
+            </div>
+
+            <!-- JavaScript Card -->
+            <div class="card">
+                <img src="images/jas.png" alt="JavaScript">
+                <div class="card-body">
+                    <h5 class="card-title">JavaScript</h5>
+                    <a target="_blank" href="javascriptQuiz.html" class="btn-primary">Start Quiz</a>
+                </div>
+            </div> 
+        </div>
+    </div>
+
+    <script>
+        // عرض اسم المستخدم
+        window.onload = function() {
+            // جلب اسم المستخدم من المخزن المحلي
+            var firstName = localStorage.getItem("firstName");
+            var lastName = localStorage.getItem("lastName");
+
+            // عرض الاسم في العنصر المحدد
+            if (firstName && lastName) {
+                document.getElementById('userName').innerText = firstName + " " + lastName;
+            } else {
+                document.getElementById('userName').innerText = "Guest";
+            }
+        };
+    </script>
+</body>
+</html>

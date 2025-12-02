@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Website</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #000; /* لون خلفية الصفحة أسود */
+            color: #FFA500; /* لون النص الافتراضي برتقالي */
+        }
+
+        /* Navbar styles */
+        .navbar {
+            background-color: #000; /* لون خلفية شريط التنقل */
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+
+        .navbar a {
+            color: #FFA500; /* اللون البرتقالي */
+            font-style: italic; /* النص مائل */
+            font-weight: bold; /* خط غامق */
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        .navbar a:hover {
+            text-decoration: underline;
+        }
+ 
+        .quizify {
+            color: #FFA500; /* اللون البرتقالي */
+            font-style: italic; /* النص مائل */
+            font-weight: bold; /* خط غامق */
+            font-family: 'Times New Roman', Times, serif;
+        } 
+
+        .card {
+            background-color: black; /* خلفية رمادية داكنة للكارد */
+            border-radius: 10px;
+            padding: 20px;
+            max-width: 600px;
+            margin: 50px auto;
+        }
+
+        .card p {
+            color: #FFA500; /* النص داخل الكارد برتقالي */
+            font-family: 'Times New Roman', Times, serif;
+            font-weight: bold;
+            text-align: center;
+            font-size: 25px;
+            margin-bottom: 30px;
+        }
+
+        input {
+            margin-bottom: 10px;
+            display: block;
+            margin: 20px auto;
+            height: 40px;
+            width: 80%;
+            border-radius: 0.7em;
+            border: 1px solid #FFA500; /* إطار برتقالي */
+            background-color: #000; /* خلفية سوداء */
+            color: #FFA500; /* النص برتقالي */
+            padding: 0 10px;
+            font-size: 16px;
+        }
+
+        input::placeholder {
+            color: #777; /* لون النصوص التوضيحية (placeholder) */
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #FFA500;
+            color: #000;
+            border: none;
+            cursor: pointer;
+            display: block;
+            margin: 20px auto;
+            border-radius: 0.7em;
+            font-size: 16px;
+            transition: background-color 0.3s;
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        button:hover {
+            background-color: #ff8c00;
+        }
+
+        /* قواعد التجاوب */
+        @media (max-width: 768px) {
+            .navbar {
+                font-size: 1.2em; /* تصغير حجم النص في الشريط */
+            }
+
+            .card {
+                margin: 30px auto;
+                padding: 15px;
+                width: 90%; /* جعل الكارد أعرض بالنسبة للشاشة */
+            }
+
+            .card p {
+                font-size: 20px; /* تصغير النص داخل الكارد */
+            }
+
+            input {
+                width: 90%; /* توسيع الحقول لتتناسب مع العرض */
+            }
+
+            button {
+                font-size: 14px; /* تقليل حجم النص في الزر */
+                padding: 8px 15px; /* تقليل حجم الزر */
+            }
+        }
+
+        @media (max-width: 480px) {
+            .navbar {
+                font-size: 1em; /* تقليل حجم الشريط أكثر */
+            }
+
+            .card p {
+                font-size: 18px; /* تصغير النص أكثر */
+            }
+
+            input {
+                height: 35px; /* تقليل ارتفاع الحقول */
+                font-size: 14px; /* تصغير النص داخل الحقول */
+            }
+
+            button {
+                font-size: 12px; /* تقليل حجم النص في الزر */
+                padding: 6px 10px; /* تقليل حجم الزر */
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <div class="navbar">
+        <a href="#" class="quizify">Quizify</a>
+    </div>
+
+    <!-- Card Content -->
+    <div class="card">
+        <p>Enter your full name to start your Quiz:</p>
+
+        <input type="text" id="firstName" placeholder="Enter your First Name" required>
+        <input type="text" id="lastName" placeholder="Enter your Last Name" required>
+
+        <button id="showCoursesBtn">Show Courses</button>
+    </div>
+
+    <script>
+        document.getElementById("showCoursesBtn").addEventListener("click", function () {
+            var firstName = document.getElementById("firstName").value;
+            var lastName = document.getElementById("lastName").value;
+            if (firstName && lastName) {
+                var username = firstName + lastName; // دمج الفيرست نيم واللاست نيم للحصول على اليوزر نيم
+
+                // تخزين الاسم الأول والاسم الأخير واسم المستخدم في مخزن البيانات المحلي
+                localStorage.setItem("firstName", firstName);
+                localStorage.setItem("lastName", lastName);
+                localStorage.setItem("username", username);
+
+                var url = "coursesPage.html";
+                window.location.href = url;
+            } else {
+                alert("Please enter both your first name and last name.");
+            }
+        });
+    </script>
+</body>
+</html>

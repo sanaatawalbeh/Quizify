@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome Page</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #000; /* خلفية سوداء */
+            color: #FFA500; /* لون النص */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .welcome-container {
+            text-align: center;
+            padding: 20px;
+            border-radius: 10px;
+            background-color: #000; /* خلفية داكنة */
+            width: 90%; /* عرض افتراضي */
+            max-width: 600px; /* عرض أقصى */
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            font-family: 'Times New Roman', Times, serif;
+            color: white;
+        }
+
+        .quizify {
+            color: #FFA500; /* اللون البرتقالي */
+            font-style: italic; /* النص مائل */
+            font-weight: bold; /* خط غامق */
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        .get-started-btn {
+            background-color: #FFA500;
+            color: #000000; /* لون النص أسود */
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.5em;
+            cursor: pointer;
+            font-family: 'Times New Roman', Times, serif;
+            margin-top: 20px;
+            border-radius: .3cm;
+            transition: background-color 0.3s ease;
+        }
+
+        .get-started-btn:hover {
+            background-color: #ff8c00;
+        }
+
+        /* قاعدة للتجاوب مع الشاشات الصغيرة */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em; /* تصغير حجم العنوان */
+            }
+
+            .get-started-btn {
+                padding: 10px 20px; /* تصغير حجم الزر */
+                font-size: 1.2em;
+            }
+
+            .welcome-container {
+                width: 95%; /* زيادة العرض لتتناسب مع الشاشات الصغيرة */
+                padding: 15px;
+            }
+        }
+
+        /* قاعدة للتجاوب مع الشاشات الأصغر (مثل الهواتف المحمولة) */
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.5em; /* تصغير أكثر لحجم العنوان */
+            }
+
+            .get-started-btn {
+                padding: 8px 15px; /* تصغير حجم الزر */
+                font-size: 1em;
+            }
+
+            .welcome-container {
+                padding: 10px;
+                border-width: 1px; /* تقليل سمك الإطار */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="welcome-container">
+        <h1>Welcome to <span class="quizify">Quizify</span> Website!</h1>
+        <a href="fillname.html">
+            <button class="get-started-btn">Get Started</button>
+        </a>
+    </div>
+</body>
+</html>

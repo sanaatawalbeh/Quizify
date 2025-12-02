@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Quiz</title>
+    <link rel="stylesheet" href="css\quizes.css">
+
+</head>
+<body>
+    <div class="navbar">
+        <a href="#" class="quizify">Quizify</a>
+    </div>
+
+    <div id="quiz-container">
+        <h1>HTML Quiz</h1>
+        <div id="timer">Time remaining: 5:00</div>
+    
+        <form id="quizForm">
+            <div id="question1" class="question-container">
+                <h2>Question 1: What does HTML stand for?</h2>
+                <label for="q1-a"><input id="q1-a" type="radio" name="question1" value="a"> a) Hyper Text Markup Language</label><br>
+                <label for="q1-b"><input id="q1-b" type="radio" name="question1" value="b"> b) High Text Machine Language</label><br>
+                <label for="q1-c"><input id="q1-c" type="radio" name="question1" value="c"> c) Home Tool Markup Language</label><br>
+                <button type="button" onclick="nextQuestion('question1')">Next</button>
+            </div>
+            
+            <div id="question2" class="question-container" style="display: none;">
+                <h2>Question 2: Which HTML tag is used to define an unordered list?</h2>
+                <label for="q2-a"><input id="q2-a" type="radio" name="question2" value="a"> a) <code>&lt;ul&gt;</code></label><br>
+                <label for="q2-b"><input id="q2-b" type="radio" name="question2" value="b"> b) <code>&lt;ol&gt;</code></label><br>
+                <label for="q2-c"><input id="q2-c" type="radio" name="question2" value="c"> c) <code>&lt;li&gt;</code></label><br>
+                <button type="button" onclick="nextQuestion('question2')">Next</button>
+                <button type="button" onclick="previousQuestion('question2')">Previous</button>
+            </div>
+            
+            <div id="question3" class="question-container" style="display: none;">
+                <h2>Question 3: What is the correct way to add a background color in HTML?</h2>
+                <label for="q3-a"><input id="q3-a" type="radio" name="question3" value="a"> a) <code>&lt;body bg="yellow"&gt;</code></label><br>
+                <label for="q3-b"><input id="q3-b" type="radio" name="question3" value="b"> b) <code>&lt;body style="background-color:yellow;"&gt;</code></label><br>
+                <label for="q3-c"><input id="q3-c" type="radio" name="question3" value="c"> c) <code>&lt;background&gt;yellow&lt;/background&gt;</code></label><br>
+                <button type="button" onclick="nextQuestion('question3')">Next</button>
+                <button type="button" onclick="previousQuestion('question3')">Previous</button>
+            </div>
+            
+            <div id="question4" class="question-container" style="display: none;">
+                <h2>Question 4: What is the purpose of the <code>&lt;title&gt;</code> tag in HTML?</h2>
+                <label for="q4-a"><input id="q4-a" type="radio" name="question4" value="a"> a) To define the header of the page</label><br>
+                <label for="q4-b"><input id="q4-b" type="radio" name="question4" value="b"> b) To specify the title of the document displayed in the browser tab</label><br>
+                <label for="q4-c"><input id="q4-c" type="radio" name="question4" value="c"> c) To include a tooltip</label><br>
+                <button type="button" onclick="nextQuestion('question4')">Next</button>
+                <button type="button" onclick="previousQuestion('question4')">Previous</button>
+            </div>
+            
+            <div id="question5" class="question-container" style="display: none;">
+                <h2>Question 5: Which tag is used to create a hyperlink in HTML?</h2>
+                <label for="q5-a"><input id="q5-a" type="radio" name="question5" value="a"> a) <code>&lt;link&gt;</code></label><br>
+                <label for="q5-b"><input id="q5-b" type="radio" name="question5" value="b"> b) <code>&lt;a&gt;</code></label><br>
+                <label for="q5-c"><input id="q5-c" type="radio" name="question5" value="c"> c) <code>&lt;href&gt;</code></label><br>
+                <button type="button" onclick="showResult()">Submit</button>
+                <button type="button" onclick="previousQuestion('question5')">Previous</button>
+            </div>
+            
+        </form>
+    
+        <div id="result" class="result-container" style="display: none;"></div>
+    </div>
+
+<script>
+    let currentQuestion = 1;
+    const totalQuestions = 5;
+    let score = 0;
+    let startTime = Date.now(); // Save the start time
+
+    function nextQuestion(currentId) {
+        document.getElementById(currentId).style.display = 'none';
+        currentQuestion++;
+        if (currentQuestion <= totalQuestions) {
+            document.getElementById('question' + currentQuestion).style.display = 'block';
+        }
+    }
+
+    function previousQuestion(currentId) {
+        document.getElementById(currentId).style.display = 'none';
+        currentQuestion--;
+        if (currentQuestion >= 1) {
+            document.getElementById('question' + currentQuestion).style.display = 'block';
+        }
+    }
+
+    function showResult() {
+        score = 0;
+        const answers = {
+            question1: document.querySelector('input[name="question1"]:checked').value,
+            question2: document.querySelector('input[name="question2"]:checked').value,
+            question3: document.querySelector('input[name="question3"]:checked').value,
+            question4: document.querySelector('input[name="question4"]:checked').value,
+            question5: document.querySelector('input[name="question5"]:checked').value
+        };
+
+        if (answers.question1 === 'a') {
+            score++;
+        }
+        if (answers.question2 === 'b') {
+            score++;
+        }
+        if (answers.question3 === 'b') {
+            score++;
+        }
+        if (answers.question4 === 'b') {
+            score++;
+        }
+        if (answers.question5 === 'b') {
+            score++;
+        }
+
+        document.getElementById('quizForm').style.display = 'none';
+        document.getElementById('result').style.display = 'block';
+        document.getElementById('timer').style.display = 'none'; // Hide the timer
+
+        // Calculate the time spent
+        const endTime = Date.now();
+        const timeSpent = Math.floor((endTime - startTime) / 1000); // time in seconds
+        const minutesSpent = Math.floor(timeSpent / 60);
+        const secondsSpent = timeSpent % 60;
+
+        // Retrieve name from localStorage
+        const firstName = localStorage.getItem('firstName');
+        const lastName = localStorage.getItem('lastName');
+
+        // Display result with user's name and time spent
+        document.getElementById('result').innerHTML = `Name: ${firstName} ${lastName}<br>Score: ${score}/${totalQuestions}<br>Time spent: ${minutesSpent} minutes and ${secondsSpent} seconds`;
+    }
+
+    function saveNameAndStartQuiz() {
+        const firstName = document.getElementById('firstName').value;
+        const lastName = document.getElementById('lastName').value;
+
+        // Save name to localStorage
+        localStorage.setItem('firstName', firstName);
+        localStorage.setItem('lastName', lastName);
+
+        // Hide name inputs and start the quiz
+        document.getElementById('name-inputs').style.display = 'none';
+        document.getElementById('question1').style.display = 'block';
+    }
+
+    // Timer logic
+    let timeLeft = 300; // 5 minutes in seconds
+    const timerElement = document.getElementById('timer');
+
+    function updateTimer() {
+        let minutes = Math.floor(timeLeft / 60);
+        let seconds = timeLeft % 60;
+
+        // Pad single digit seconds with a leading zero
+        seconds = seconds < 10 ? '0' + seconds : seconds;
+
+        timerElement.textContent = `Time remaining: ${minutes}:${seconds}`;
+
+        if (timeLeft > 0) {
+            timeLeft--;
+        } else {
+            showResult(); // Automatically submit the quiz when time is up
+        }
+    }
+
+    // Update the timer every second
+    setInterval(updateTimer, 1000);
+</script>
+
+</body>
+</html>

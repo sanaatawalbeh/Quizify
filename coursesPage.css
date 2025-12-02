@@ -1,0 +1,131 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #000;
+    color: white;
+    padding-top: 70px; /* إضافة مسافة لإزاحة المحتوى بسبب الشريط الثابت */
+}
+
+.navbar {
+    background-color: #000; /* لون خلفية شريط التنقل */
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 1.5em;
+    font-weight: bold;
+    position: fixed; /* تثبيت الشريط أعلى الصفحة */
+    top: 0;
+    left: 0;
+    width: 100%; /* ملء عرض الشاشة */
+    z-index: 1000; /* ضمان أن الشريط يبقى فوق أي محتوى آخر */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5); /* إضافة ظل خفيف للشريط */
+}
+
+.navbar a {
+    color: #FFA500; /* اللون البرتقالي */
+    font-style: italic; /* النص مائل */
+    font-weight: bold; /* خط غامق */
+    font-family: 'Times New Roman', Times, serif;
+}
+
+.navbar a:hover {
+    text-decoration: underline;
+}
+
+.quizify {
+    color: #FFA500; /* اللون البرتقالي */
+    font-style: italic; /* النص مائل */
+    font-weight: bold; /* خط غامق */
+    font-family: 'Times New Roman', Times, serif;
+}
+h3, h4 {
+    font-family: 'Times New Roman', Times, serif;
+    color: white;
+    text-align: center;
+    margin-top: 10px;
+}
+
+/* شريط التنقل ثابت */
+.navbar {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 15px 20px;
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+background-color: #000;
+z-index: 1000;
+}
+
+/* تعديل محتوى الصفحة لتتناسب مع كل الشاشات */
+.container {
+max-width: 1200px;
+margin: auto;
+padding: 20px;
+}
+
+/* إعداد الشبكة */
+.grid-container {
+display: grid;
+grid-template-columns: repeat(3, 1fr); /* 3 أعمدة */
+gap: 20px; /* مسافات بين العناصر */
+}
+
+/* كروت الكورسات */
+.card {
+background-color: #1c1c1c;
+border-radius: 15px;
+overflow: hidden;
+text-align: center;
+transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+/* تحسين التفاعل عند تمرير الماوس */
+.card:hover {
+transform: scale(1.05);
+background-color: rgb(50, 50, 50);
+}
+
+.card img {
+width: 100%; /* عرض الصورة يكون دائمًا 100% */
+height: 80%; /* يُضبط الارتفاع تلقائيًا */
+border-radius: 15px;
+}
+
+/* أزرار متجاوبة */
+.btn-primary {
+background-color: #FFA500;
+padding: 10px 15px;
+border: none;
+border-radius: 8px;
+text-decoration: none;
+color: white;
+font-size: 1rem;
+transition: background-color 0.3s ease;
+}
+
+.btn-primary:hover {
+background-color: #ff8c00;
+}
+
+/* تحسين التصميم للشاشات الصغيرة */
+@media (max-width: 768px) {
+.grid-container {
+    grid-template-columns: 1fr; /* عمود واحد للشاشات الصغيرة */
+}
+
+.navbar {
+    font-size: 1.2em; /* تكبير النص في الشريط للشاشات الصغيرة */
+}
+}
+
+/* تحسين التصميم للأجهزة اللوحية */
+@media (min-width: 769px) and (max-width: 1024px) {
+.grid-container {
+    grid-template-columns: repeat(2, 1fr); /* صفين للأجهزة اللوحية */
+}
+}
+
